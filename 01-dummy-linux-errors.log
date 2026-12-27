@@ -1,0 +1,65 @@
+# Dummy Linux Server Error Log
+# Format: syslog-style text; synthetic data for AI log-analyzer testing
+# Date: Dec 10 | Host: ip-10-0-1-25
+
+# --- SSH / AUTHENTICATION ERRORS ---
+Dec 10 09:00:01 ip-10-0-1-25 sshd[1201]: Failed password for ubuntu from 203.0.113.5 port 52222 ssh2
+Dec 10 09:00:12 ip-10-0-1-25 sshd[1202]: Failed password for invalid user admin from 203.0.113.8 port 49821 ssh2
+Dec 10 09:00:25 ip-10-0-1-25 sshd[1203]: error: maximum authentication attempts exceeded for root from 203.0.113.9 port 50110 ssh2
+Dec 10 09:01:02 ip-10-0-1-25 sshd[1204]: Failed password for ubuntu from 203.0.113.5 port 52223 ssh2
+Dec 10 09:01:18 ip-10-0-1-25 sshd[1205]: Connection closed by authenticating user deploy 203.0.113.11 port 44002 [preauth]
+Dec 10 09:02:04 ip-10-0-1-25 sudo[1210]: pam_unix(sudo:auth): authentication failure; user=ubuntu
+Dec 10 09:02:19 ip-10-0-1-25 sshd[1211]: Invalid user test from 203.0.113.12 port 53210
+Dec 10 09:03:33 ip-10-0-1-25 sshd[1212]: error: PAM: Authentication failure for deploy from 203.0.113.14
+
+# --- SERVICE / SYSTEMD ERRORS ---
+Dec 10 09:05:01 ip-10-0-1-25 systemd[1]: Failed to start nginx.service: Unit nginx.service not found
+Dec 10 09:05:14 ip-10-0-1-25 systemd[1]: nginx.service: Main process exited, code=exited, status=1/FAILURE
+Dec 10 09:06:02 ip-10-0-1-25 systemd[1]: Failed to start mysql.service: Start request repeated too quickly
+Dec 10 09:06:30 ip-10-0-1-25 systemd[1]: docker.service: Failed with result 'exit-code'
+Dec 10 09:07:11 ip-10-0-1-25 systemd[1]: cron.service: Failed to start scheduled job service
+Dec 10 09:07:45 ip-10-0-1-25 systemd[1]: apache2.service: Failed to bind to address 0.0.0.0:80
+Dec 10 09:08:09 ip-10-0-1-25 systemd[1]: app-worker.service: Main process exited, code=killed, status=9/KILL
+Dec 10 09:08:42 ip-10-0-1-25 systemd[1]: Failed to restart redis-server.service: Unit entered failed state
+Dec 10 09:09:17 ip-10-0-1-25 systemd[1]: postgresql.service: Start operation timed out. Terminating.
+Dec 10 09:09:53 ip-10-0-1-25 systemd[1]: ssh.service: Failed to reload configuration: invalid argument
+
+# --- DISK / FILESYSTEM / STORAGE ERRORS ---
+Dec 10 09:12:01 ip-10-0-1-25 kernel: EXT4-fs error (device sda1): ext4_find_entry: inode #2: reading directory lblock 0
+Dec 10 09:12:22 ip-10-0-1-25 kernel: Buffer I/O error on dev sda1, logical block 1048576
+Dec 10 09:12:49 ip-10-0-1-25 kernel: Filesystem warning: journal has aborted on device sda1
+Dec 10 09:13:10 ip-10-0-1-25 systemd[1]: var-log.mount: Mount process exited, status=32
+Dec 10 09:13:38 ip-10-0-1-25 kernel: write error: no space left on device
+Dec 10 09:14:05 ip-10-0-1-25 rsyslogd[650]: action 'action-0-builtin:omfile' suspended, error: No space left on device
+Dec 10 09:14:41 ip-10-0-1-25 kernel: EXT4-fs warning (device sda1): metadata I/O error
+Dec 10 09:15:16 ip-10-0-1-25 systemd[1]: Failed to create directory /var/cache/app: Read-only file system
+
+# --- CPU / MEMORY / PROCESS ERRORS ---
+Dec 10 09:18:01 ip-10-0-1-25 kernel: Out of memory: Kill process 2201 (java) score 935 or sacrifice child
+Dec 10 09:18:19 ip-10-0-1-25 kernel: Killed process 2201 (java) total-vm:4096000kB, anon-rss:1800000kB
+Dec 10 09:18:47 ip-10-0-1-25 kernel: oom_reaper: reaped process 2201 (java), now anon-rss:0kB
+Dec 10 09:19:12 ip-10-0-1-25 systemd[1]: app-worker.service: Watchdog timeout (limit 1min)
+Dec 10 09:19:44 ip-10-0-1-25 kernel: task python3:2310 blocked for more than 120 seconds
+Dec 10 09:20:08 ip-10-0-1-25 systemd[1]: Failed to fork: Resource temporarily unavailable
+Dec 10 09:20:39 ip-10-0-1-25 kernel: CPU soft lockup - CPU#1 stuck for 22s
+Dec 10 09:21:03 ip-10-0-1-25 app[2315]: ERROR: worker process exceeded memory limit
+
+# --- NETWORK / DNS ERRORS ---
+Dec 10 09:24:01 ip-10-0-1-25 NetworkManager[710]: device eth0: Activation failed: IP configuration could not be reserved
+Dec 10 09:24:28 ip-10-0-1-25 systemd-resolved[690]: DNS server returned failure for api.example.internal
+Dec 10 09:24:57 ip-10-0-1-25 kernel: eth0: link is down
+Dec 10 09:25:21 ip-10-0-1-25 sshd[2401]: error: connect_to 10.0.0.20 port 22: Connection timed out
+Dec 10 09:25:48 ip-10-0-1-25 app[2402]: ERROR: database connection failed: Connection refused
+Dec 10 09:26:13 ip-10-0-1-25 app[2403]: ERROR: request to upstream service timed out after 30 seconds
+
+# --- APPLICATION / DATABASE ERRORS ---
+Dec 10 09:29:01 ip-10-0-1-25 mysql[2501]: [ERROR] InnoDB: Unable to lock ./ibdata1, error: 11
+Dec 10 09:29:27 ip-10-0-1-25 postgresql[2502]: FATAL: password authentication failed for user app_user
+Dec 10 09:29:54 ip-10-0-1-25 app[2503]: ERROR: database pool exhausted; no available connections
+Dec 10 09:30:19 ip-10-0-1-25 app[2504]: ERROR: unhandled exception while processing request /api/login
+Dec 10 09:30:46 ip-10-0-1-25 nginx[2505]: [error] 2505#2505: *18 connect() failed (111: Connection refused) while connecting to upstream
+Dec 10 09:31:12 ip-10-0-1-25 app[2506]: ERROR: configuration file /etc/myapp/app.conf is missing
+Dec 10 09:31:39 ip-10-0-1-25 app[2507]: ERROR: permission denied while opening /var/lib/myapp/data.db
+Dec 10 09:32:04 ip-10-0-1-25 backup[2508]: ERROR: backup job failed with exit status 2
+Dec 10 09:32:31 ip-10-0-1-25 kernel: audit: type=1400 apparmor="DENIED" operation="open" profile="myapp"
+Dec 10 09:32:58 ip-10-0-1-25 unattended-upgrade[2509]: ERROR: package installation failed; dpkg returned error code 1

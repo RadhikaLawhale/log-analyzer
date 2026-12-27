@@ -1,0 +1,11 @@
+.runtime/
+.venv/
+__pycache__/
+*.py[cod]
+*.zip
+reports/
+*.log
+!01-dummy-linux-errors.log
+analysis_report*.json
+.env*
+.streamlit/secrets.toml

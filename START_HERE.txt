@@ -1,0 +1,23 @@
+AI LOG ANALYZER - FINAL DATABASE-ENABLED PROJECT
+
+1. Close your old Streamlit app (Ctrl+C in its terminal).
+2. Open this exact folder in VS Code or File Explorer.
+3. Double-click Start_Analyzer.bat. It creates a local Python virtual environment,
+   installs Streamlit if needed, checks SQLite, and starts the app on port 8501.
+   Python 3.10+ is required. Internet is needed for the initial package install.
+4. Open http://127.0.0.1:8501 and check the sidebar for SQLite connected.
+5. Click Database history to view saved files, logs, and AI results.
+6. To add logs, choose Analyze logs, upload a file, then click Save logs to database.
+7. For AI analysis, start Ollama and install the model: ollama pull llama3.2:1b
+   Select log entries, analyze them, and click Save AI analysis to database.
+
+Manual startup from this folder:
+    python -m pip install -r requirements.txt
+    python check_database.py
+    python -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501
+
+The actual database file is data/log_analyzer.db.
+The database connection code is database.py.
+SQLite is included with Python; no database server needs to be installed.
+The included database contains existing sample records, not fabricated AI results.
+Do not overwrite a database containing your own historical data. Keep a backup.

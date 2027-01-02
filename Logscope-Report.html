@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Logscope | Project report</title>
+<style>
+@page{size:A4;margin:17mm}*{box-sizing:border-box}body{background:#edf2fb;color:#172743;font:15px/1.45 "Segoe UI",sans-serif;margin:0}main{max-width:830px;margin:24px auto;background:white;padding:44px}header{border-top:6px solid #3158bb;padding-top:16px}small,h2{color:#2651ac;font-weight:700}small{letter-spacing:2px}h1{font-size:30px;line-height:1.15;margin:9px 0}p{margin:6px 0}h2{font-size:18px;margin:19px 0 5px}table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid #dbe3f2;text-align:left;padding:6px 8px;vertical-align:top}th{width:33%}section{display:flex;gap:8px;margin:10px 0}section div{flex:1;padding:9px;border:1px solid #ccd9f2;background:#eff5ff;border-radius:8px;text-align:center}strong{display:block;font-size:23px;color:#214697}footer{margin-top:18px;padding-top:10px;border-top:2px solid #3158bb}@media print{body{background:white;font-size:10.5pt}main{margin:0;padding:0}table{font-size:10pt}}@media(max-width:550px){main{padding:15px}section{flex-wrap:wrap}section div{min-width:40%}}
+</style><main><header><small>LOGSCOPE &nbsp; / &nbsp; PROJECT REPORT</small>
+<h1>AI-assisted Linux log analyzer</h1>
+<p>Logscope helps a support engineer decide which Linux log entries to investigate first. It groups events by issue and severity, then offers a local AI explanation for selected entries.</p></header>
+<h2>How it works</h2>
+<p>Upload a log file. Python extracts the time, host, process and message, then applies keyword rules. The user filters events and selects up to eight lines. Ollama runs the model locally and returns possible causes and suggested checks. The dashboard displays the answer and offers a downloadable JSON report containing all records, the summary and any current AI result.</p>
+<h2>Technology stack and tools</h2>
+<table>
+<tr><th>Python 3.12.10</th><td>Regular expressions extract fields. Python rules classify and count events.</td></tr>
+<tr><th>Streamlit 1.69.0 and CSS</th><td>Build the browser interface, upload control, filters and summary cards.</td></tr>
+<tr><th>Ollama and Llama 3.2 1B</th><td>Ollama runs the trained language model on the laptop. Llama generates explanations from selected evidence.</td></tr>
+<tr><th>HTTP and JSON</th><td>Python sends selected entries to the local Ollama API and reads its reply.</td></tr>
+<tr><th>Python unittest</th><td>Checks parsing, unexpected formats, request construction and selection limits.</td></tr>
+</table>
+<h2>Requirements for the local demo</h2>
+<p>A Windows laptop, a browser, Python with Streamlit, Ollama and the downloaded model. Initial setup requires internet access. The demo ran on a CPU with about 16 GB of system memory. Use a classic Linux syslog text file (.log or .txt) up to 5 MB. Launch with <b>Start-Analyzer.cmd</b>.</p>
+<h2>Results from the synthetic sample</h2>
+<section><div><strong>50 / 50</strong>Entries parsed</div><div><strong>8</strong>Critical</div><div><strong>38</strong>Errors</div><div><strong>4</strong>Warnings</div></section>
+<p>All four automated tests passed. In a separate live test, the model explained a failed disk write. The message reported no space left. The model also suggested corruption, which the log did not establish.</p>
+<footer><b>Conclusion.</b> The prototype supports local troubleshooting and training. A person must verify the suggested causes. Before production use, measure missed incidents and false alarms on representative logs, review AI accuracy and add controls for sensitive data.</footer></main></html>
